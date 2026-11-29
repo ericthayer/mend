@@ -30,22 +30,14 @@ export function WebMCPStatusChip({ status }: Pick<WebMCPStatusProps, 'status'>) 
       variant="outlined"
       size="small"
       label={chip.label}
-      sx={{
-        display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        pl: 1,
-        pr: 0.5,
-      }}
+      sx={{ pl: 0.25, '& .MuiChip-icon': { ml: 1, mr: -0.25 } }}
       icon={
         <Box
           component="span"
           aria-hidden="true"
           sx={{
-            width: 8,
-            height: 8,
-            ml: 1.25,
+            width: 7,
+            height: 7,
             borderRadius: '50%',
             bgcolor: chip.color === 'default' ? 'text.secondary' : `${chip.color}.main`,
           }}

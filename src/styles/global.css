@@ -1,3 +1,8 @@
+/* Mirrors FONT_DISPLAY in src/styles/tokens.ts for plain-CSS consumers. */
+:root {
+  --mend-font-display: "Newsreader Variable", "Newsreader", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+}
+
 html,
 body,
 #root {
@@ -12,13 +17,13 @@ body {
 }
 
 a {
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.2em;
 }
 
 :focus-visible {
   outline: 3px solid var(--mui-palette-primary-main);
-  outline-offset: 2px;
-  border-radius: 8px;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 form[toolname='start_plan_review']:tool-form-active {

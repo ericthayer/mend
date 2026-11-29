@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { getResourceById } from '../data/resources';
 import { selectDeterministicTasksForPlan } from '../domain/selectors';
-import { sectionTintSx } from '../styles/surfaces';
+import { ordinalSx } from '../styles/surfaces';
 import { ListChecksIcon } from './icons';
 import { SectionCard } from './SectionCard';
 import type { RecoveryPlan, TaskStatus } from '../domain/types';
@@ -82,89 +82,87 @@ export function NextActions({
               '&:last-of-type': { pb: 0.5 },
             }}
           >
-            <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 1.5, rowGap: 1 }}>
-              <Box
-                aria-hidden="true"
-                sx={[
-                  ...sectionTintSx('actions'),
-                  {
-                    width: 28,
-                    height: 28,
-                    borderRadius: '50%',
-                    display: 'grid',
-                    placeItems: 'center',
-                    fontSize: '0.875rem',
-                    fontWeight: 700,
-                    fontVariantNumeric: 'tabular-nums',
-                  },
-                ]}
-              >
+            <Box sx={{ display: 'flex', alignItems: 'baseline', columnGap: 1.5 }}>
+              <Box aria-hidden="true" sx={ordinalSx('action')}>
                 {index + 1}
               </Box>
-              <Typography component="h3" variant="h3" sx={{ mr: 'auto' }}>
-                {task.title}
-              </Typography>
-              <Chip
-                label={task.priority}
-                color={PRIORITY_COLORS[task.priority]}
-                size="small"
-                variant="outlined"
-              />
-            </Box>
-
-            <Typography component="p" variant="body2" color="text.secondary" sx={{ maxWidth: '65ch' }}>
-              {task.rationale}
-            </Typography>
-
-            {task.sourceIds.length > 0 ? (
-              <Stack spacing={0.5}>
-                <Typography component="p" variant="body2" color="text.secondary">
-                  Official resources
-                </Typography>
-                <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-                  {task.sourceIds
-                    .map((sourceId) => getResourceById(sourceId))
-                    .filter((resource): resource is NonNullable<typeof resource> => resource !== null)
-                    .map((resource) => (
-                      <Link
-                        key={resource.id}
-                        href={resource.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="body2"
-                        underline="hover"
-                      >
-                        {resource.badge}: {resource.publisher} ({resource.verifiedAt})
-                      </Link>
-                    ))}
-                </Stack>
-              </Stack>
-            ) : null}
-
-            <FormControl size="small" sx={{ maxWidth: 220 }}>
-              <InputLabel id={`task-status-label-${task.id}`}>Status</InputLabel>
-              <Select
-                labelId={`task-status-label-${task.id}`}
-                id={`task-status-${task.id}`}
-                value={task.status}
-                label="Status"
-                disabled={busyTaskId === task.id}
-                sx={{ borderRadius: 2.5, bgcolor: 'background.paper' }}
-                onChange={(event) => {
-                  onUpdateTaskStatus({
-                    planId: approvedPlan.id,
-                    taskId: task.id,
-                    status: event.target.value as TaskStatus,
-                  });
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  columnGap: 1.5,
+                  rowGap: 1,
+                  flex: '1 1 auto',
+                  minWidth: 0,
                 }}
               >
-                {Object.entries(STATUS_LABELS).map(([value, label]) => (
-                  <MenuItem key={value} value={value}>
-                    {label}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+                <Typography component="h3" variant="h3" sx={{ mr: 'auto' }}>
+                  {task.title}
+                </Typography>
+                <Chip
+                  label={task.priority}
+                  color={PRIORITY_COLORS[task.priority]}
+                  size="small"
+                  variant="outlined"
+                />
+              </Box>
+            </Box>
+
+            <Stack spacing={1.5} sx={{ pl: 5 }}>
+              <Typography component="p" variant="body2" color="text.secondary" sx={{ maxWidth: '65ch' }}>
+                {task.rationale}
+              </Typography>
+
+              {task.sourceIds.length > 0 ? (
+                <Stack spacing={0.5}>
+                  <Typography component="p" variant="overline" color="text.secondary">
+                    Official resources
+                  </Typography>
+                  <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                    {task.sourceIds
+                      .map((sourceId) => getResourceById(sourceId))
+                      .filter((resource): resource is NonNullable<typeof resource> => resource !== null)
+                      .map((resource) => (
+                        <Link
+                          key={resource.id}
+                          href={resource.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="body2"
+                          underline="always"
+                        >
+                          {resource.badge}: {resource.publisher} ({resource.verifiedAt})
+                        </Link>
+                      ))}
+                  </Stack>
+                </Stack>
+              ) : null}
+
+              <FormControl size="small" sx={{ maxWidth: 220 }}>
+                <InputLabel id={`task-status-label-${task.id}`}>Status</InputLabel>
+                <Select
+                  labelId={`task-status-label-${task.id}`}
+                  id={`task-status-${task.id}`}
+                  value={task.status}
+                  label="Status"
+                  disabled={busyTaskId === task.id}
+                  onChange={(event) => {
+                    onUpdateTaskStatus({
+                      planId: approvedPlan.id,
+                      taskId: task.id,
+                      status: event.target.value as TaskStatus,
+                    });
+                  }}
+                >
+                  {Object.entries(STATUS_LABELS).map(([value, label]) => (
+                    <MenuItem key={value} value={value}>
+                      {label}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Stack>
           </Stack>
         ))}
       </Stack>

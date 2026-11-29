@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 import { Box, Paper, Stack, Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
-import { sectionSurfaceSx, sectionTintSx, type SectionTintKey } from '../styles/surfaces';
+import { sectionSurfaceSx, SECTION_TONES, toneColor, type SectionTintKey } from '../styles/surfaces';
 
 type IconTileProps = {
   tint: SectionTintKey;
@@ -9,21 +9,26 @@ type IconTileProps = {
   size?: number;
 };
 
-export function IconTile({ tint, children, size = 44 }: IconTileProps) {
+/**
+ * Quiet icon mark: a hairline-framed square with a monoline glyph in the
+ * section's tone. Decorative; every use sits beside a text label.
+ */
+export function IconTile({ tint, children, size = 36 }: IconTileProps) {
   return (
     <Box
       aria-hidden="true"
-      sx={[
-        ...sectionTintSx(tint),
-        {
-          width: size,
-          height: size,
-          flex: '0 0 auto',
-          display: 'grid',
-          placeItems: 'center',
-          borderRadius: Math.round(size * 0.32),
-        },
-      ]}
+      sx={{
+        width: size,
+        height: size,
+        flex: '0 0 auto',
+        display: 'grid',
+        placeItems: 'center',
+        borderRadius: '8px',
+        border: '1px solid',
+        borderColor: 'divider',
+        color: toneColor(SECTION_TONES[tint]),
+        '& svg': { width: Math.round(size * 0.5), height: Math.round(size * 0.5) },
+      }}
     >
       {children}
     </Box>
@@ -66,17 +71,31 @@ export function SectionCard({
       tabIndex={tabIndex}
       sx={[sectionSurfaceSx, ...(Array.isArray(sx) ? sx : [sx])] as SxProps<Theme>}
     >
-      <Stack spacing={2}>
+      <Stack spacing={2.5}>
         <Box
+          component="header"
           sx={{
             display: 'flex',
             alignItems: 'center',
             flexWrap: 'wrap',
             columnGap: 1.5,
             rowGap: 1,
+            pb: 2,
+            borderBottom: '1px solid',
+            borderColor: 'divider',
           }}
         >
-          <IconTile tint={tint}>{icon}</IconTile>
+          <Box
+            aria-hidden="true"
+            sx={{
+              display: 'grid',
+              placeItems: 'center',
+              color: toneColor(SECTION_TONES[tint]),
+              '& svg': { width: 20, height: 20 },
+            }}
+          >
+            {icon}
+          </Box>
           <Typography
             component="h2"
             variant="h2"

@@ -4,6 +4,8 @@ import { CssBaseline, ThemeProvider } from '@mui/material';
 import App from './App';
 import { ErrorBoundary } from './app/ErrorBoundary';
 import { mendTheme } from './styles/theme';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import './styles/global.css';
 
 const container = document.getElementById('root');

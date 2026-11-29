@@ -87,9 +87,10 @@ describe('Mend color schemes', () => {
 
   it('defines a readable custom palette for both system color modes', () => {
     expect(mendTheme).toHaveProperty('colorSchemeSelector', 'class');
-    expect(mendTheme).toHaveProperty('colorSchemes.light.palette.background.default', '#f4f4f1');
-    expect(mendTheme).toHaveProperty('colorSchemes.dark.palette.background.default', '#111820');
-    expect(mendTheme).toHaveProperty('colorSchemes.dark.palette.text.primary', '#eef3f8');
+    expect(mendTheme).toHaveProperty('colorSchemes.light.palette.background.default', '#f4f1ea');
+    expect(mendTheme).toHaveProperty('colorSchemes.light.palette.primary.main', '#2c5a52');
+    expect(mendTheme).toHaveProperty('colorSchemes.dark.palette.background.default', '#131816');
+    expect(mendTheme).toHaveProperty('colorSchemes.dark.palette.text.primary', '#ebe7df');
   });
 
   it('uses readable scheme-aware styling for every outlined alert severity', () => {
@@ -119,23 +120,15 @@ describe('Mend color schemes', () => {
     }
   });
 
-  it('keeps a quiet recovery-route field behind application surfaces', () => {
+  it('keeps a flat paper field behind application surfaces', () => {
     const baseline = mendTheme.components?.MuiCssBaseline?.styleOverrides as {
       'html, body'?: Record<string, string>;
     };
 
     expect(baseline['html, body']).toMatchObject({
       backgroundColor: 'var(--mui-palette-background-default)',
-      backgroundPosition: 'center, center, 18px 18px, center',
-      backgroundRepeat: 'no-repeat, no-repeat, repeat, no-repeat',
-      backgroundSize: 'auto, auto, 112px 112px, auto',
     });
-    expect(baseline['html, body']?.backgroundImage).toContain(
-      'radial-gradient(ellipse 64% 42% at -12% 44%'
-    );
-    expect(baseline['html, body']?.backgroundImage).toContain(
-      'radial-gradient(circle at 86% -8%'
-    );
+    expect(baseline['html, body']).not.toHaveProperty('backgroundImage');
   });
 
   it('follows prefers-color-scheme and responds to changes', async () => {

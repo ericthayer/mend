@@ -16,10 +16,10 @@ export function CaseSummary({ caseData }: CaseSummaryProps) {
       icon={<HouseIcon />}
       title="What we know"
       titleSx={{
-        fontSize: { xs: '1.75rem', sm: '2.25rem' },
-        lineHeight: 1.15,
-        fontWeight: 800,
-        letterSpacing: '-0.03em',
+        fontSize: { xs: '2rem', sm: '2.5rem' },
+        lineHeight: 1.05,
+        fontWeight: 400,
+        letterSpacing: '-0.02em',
       }}
       meta={
         <>
@@ -37,13 +37,13 @@ export function CaseSummary({ caseData }: CaseSummaryProps) {
         </>
       }
     >
-      <Typography component="p" variant="body1" sx={{ maxWidth: '70ch' }}>
+      <Typography component="p" variant="body1" sx={{ maxWidth: '62ch', fontSize: '1.125rem', lineHeight: 1.55 }}>
         {caseData.summary}
       </Typography>
 
       {caseData.householdNeeds.length > 0 ? (
         <Stack spacing={1}>
-          <Typography component="p" variant="body2" color="text.secondary">
+          <Typography component="p" variant="overline" color="text.secondary">
             Household needs
           </Typography>
           <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
