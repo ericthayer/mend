@@ -139,8 +139,11 @@ export function DraftList({ drafts, sx }: DraftListProps) {
                 sx={{
                   maxWidth: "65ch",
                   whiteSpace: "pre-wrap",
-                  p: 2,
-                  borderRadius: 2,
+                  px: 2.5,
+                  py: 2,
+                  borderRadius: "8px",
+                  border: "1px dashed",
+                  borderColor: "rgb(var(--mui-palette-warning-mainChannel) / 0.45)",
                   bgcolor: "background.default",
                 }}
               >

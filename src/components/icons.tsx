@@ -103,6 +103,10 @@ export function MoonIcon(props: IconProps) {
   );
 }
 
+/**
+ * Mend mark: a seam held by three stitches on a teal tile. The tile uses
+ * `currentColor` and the thread the sheet colour, so it follows the scheme.
+ */
 export function MendMark(props: IconProps) {
   return (
     <svg
@@ -114,13 +118,18 @@ export function MendMark(props: IconProps) {
       focusable="false"
       {...props}
     >
-      <rect width="28" height="28" rx="8" fill="#174a84" />
+      <rect width="28" height="28" rx="7" fill="currentColor" />
       <path
-        d="M8 19.5v-9.2c0-.7.9-1 1.3-.5l4.7 6.2 4.7-6.2c.4-.5 1.3-.2 1.3.5v9.2"
-        stroke="#ffffff"
-        strokeWidth={2.2}
+        d="M5 15.5c2.6-2.4 5.4-2.4 8 0s5.4 2.4 8 0c.7-.6 1.3-1 2-1.3"
+        stroke="var(--mui-palette-background-paper, #fff)"
+        strokeWidth={1.8}
         strokeLinecap="round"
-        strokeLinejoin="round"
+      />
+      <path
+        d="M8.5 10.5l1.5 3M14 11v3.5M19.5 10.5l-1.5 3"
+        stroke="var(--mui-palette-background-paper, #fff)"
+        strokeWidth={1.6}
+        strokeLinecap="round"
       />
     </svg>
   );

@@ -74,9 +74,9 @@ export function AppShell({
           position: "sticky",
           top: 0,
           zIndex: theme.zIndex.appBar,
-          bgcolor: "rgb(var(--mui-palette-background-defaultChannel) / 0.88)",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
+          bgcolor: "rgb(var(--mui-palette-background-defaultChannel) / 0.94)",
+          backdropFilter: "saturate(1.2) blur(8px)",
+          WebkitBackdropFilter: "saturate(1.2) blur(8px)",
           borderBottom: "1px solid",
           borderColor: "divider",
         })}
@@ -103,13 +103,14 @@ export function AppShell({
           >
             <Stack
               direction="row"
-              spacing={1.25}
-              sx={{ alignItems: "center" }}
+              spacing={1}
+              sx={{ alignItems: "center", color: "primary.main" }}
             >
               <MendMark />
               <Typography
                 component="h1"
                 variant="h1"
+                sx={{ color: "text.primary" }}
               >
                 Mend
               </Typography>
@@ -122,23 +123,17 @@ export function AppShell({
               display: "flex",
               alignItems: "center",
               flexWrap: "wrap",
-              gap: 3,
+              gap: 1.5,
             }}
           >
             <WebMCPStatusChip status={webmcpStatus} />
             {onResetRequested ? (
               <Button
                 type="button"
-                variant="contained"
+                variant="text"
                 size="small"
-                color="inherit"
+                color="error"
                 onClick={onResetRequested}
-                sx={{
-                  boxShadow: 0,
-                  borderRadius: 0.5,
-                  py: 1,
-                  px: 2,
-                }}
               >
                 Delete Case
               </Button>
@@ -151,7 +146,7 @@ export function AppShell({
         maxWidth="lg"
         sx={{ display: 'flex', alignItems: "center", flex: 1, pt: { xs: 3, md: 5 }, pb: { xs: 5, md: 8 } }}
       >
-        <Stack sx={{ gap: { xs: 3, md: 4 } }}>
+        <Stack sx={{ width: "100%", gap: { xs: 3, md: 4 } }}>
           {webmcpStatus === "error" ? (
             <WebMCPStatusNotice
               status={webmcpStatus}

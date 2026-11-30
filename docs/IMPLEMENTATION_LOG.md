@@ -1172,3 +1172,26 @@
   * `tests/e2e/primary-journey.spec.ts` — layout regression coverage and corrected stale reset header selector.
   * `docs/IMPLEMENTATION_LOG.md` — UX-12 scope, evidence, and results.
 * **Status:** DONE — Drafts and Case records are uncapped, both dashboard tracks fill the available desktop space evenly, and responsive/browser regression coverage passes.
+
+### Entry: UX-13 — "Field notebook" visual design upgrade (user-directed, out-of-backlog)
+* **Status:** DONE
+* **Trigger:** operator requested a full visual design upgrade: the UI read as a generic templated dashboard and needed a calmer, more deliberate experience for people in crisis.
+* **Scope:** presentation-only. No changes to commands, state, WebMCP tools, copy that tests or tools rely on, the manual review boundary, or the supporting-workspace grid composition (UX-12).
+* **Design direction:**
+  * Type: Newsreader (serif, headings) + Atkinson Hyperlegible Next (body/UI), self-hosted via `@fontsource-variable/*`; no third-party font requests.
+  * Colour: warm paper/sheet neutrals, near-black ink, one working accent (spruce). Ochre is reserved for the human review boundary, brick for safety/destructive. The seven decorative section tints and the decorative body background were removed.
+  * Shape: 8/10/12 px radii, hairline rules, no elevation shadows on surfaces, rectangular buttons, no ripple, no lift/scale motion (colour/opacity fades only).
+  * Hierarchy: serif section titles over a hairline rule, small-caps overline labels, serif ordinal numerals for ordered tasks, tabular figures for times, dashed frame on unsent drafts.
+* **Changed Files:**
+  * `src/styles/tokens.ts` (new) — colour, type, radius and motion tokens.
+  * `src/styles/theme.ts`, `src/styles/surfaces.ts`, `src/styles/global.css`, `src/main.tsx` — theme rebuilt on tokens; tone helpers; font loading.
+  * `src/components/*` and `src/app/AppShell.tsx` — restyled to the new system; PlanReview native fields moved from inline `style` to `sx`; EmptyState choice list made data-driven and its layout uses a container query.
+  * `src/styles/theme.test.tsx` — updated palette/field assertions to the new spec; `src/styles/tokens.test.ts` (new) — WCAG AA contrast checks for every text token on both surfaces in both schemes.
+  * `docs/screenshots/field-notebook/` — before/after captures.
+* **Validation Results:**
+  * `npm run lint` — passed.
+  * `npm run typecheck` — passed.
+  * `npm run test:run` — passed: 13 files, 89 tests.
+  * `npm run test:e2e` — passed: 6 Playwright tests (including axe serious/critical checks and the UX-12 layout check).
+  * `npm run build` — passed; JS 568 kB (171 kB gzip), existing chunk-size advisory unchanged. Latin font files add ~166 kB woff2, loaded with `font-display: swap`.
+* **Palette revision (operator request, 2026-11-30):** swapped the paper/spruce palette for a cooler clinical aquamarine palette. Light: aqua-tinted paper `#edf5f4`, deep teal `#0b6b65` for text-weight accents, light aquamarine `#86e0d0` fill with `#06322f` label for primary buttons. Dark: `#0e1a1b` paper with `#7fdccc` aquamarine. Type, shape, motion and layout unchanged. Validation: lint, typecheck, `test:run` (91 tests incl. AA contrast for every text token and the button label on the aquamarine fill), `test:e2e` (6 tests), build — all passed.

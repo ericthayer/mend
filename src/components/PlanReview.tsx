@@ -8,7 +8,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { reviewSurfaceSx, sectionTintSx } from '../styles/surfaces';
+import { ordinalSx, reviewSurfaceSx } from '../styles/surfaces';
 import { ClipboardCheckIcon } from './icons';
 import { SectionCard } from './SectionCard';
 import type { CommandResult, RecoveryPlan } from '../domain/types';
@@ -39,13 +39,15 @@ const DECISION_TOOL_PARAM_DESCRIPTION =
 const NOTE_TOOL_PARAM_DESCRIPTION =
   'Optional review note for the plan history.';
 
-const NATIVE_FIELD_STYLE = {
-  borderRadius: 10,
-  border: '1px solid var(--mui-palette-divider)',
+const NATIVE_FIELD_SX = {
+  borderRadius: '8px',
+  border: '1px solid rgb(var(--mui-palette-text-primaryChannel) / 0.28)',
   fontSize: '1rem',
   fontFamily: 'inherit',
   backgroundColor: 'var(--mui-palette-background-paper)',
   color: 'var(--mui-palette-text-primary)',
+  transition: 'border-color 160ms cubic-bezier(0.2, 0, 0, 1)',
+  '&:hover': { borderColor: 'var(--mui-palette-text-primary)' },
 } as const;
 
 type PlanReviewProps = {
@@ -172,7 +174,7 @@ export function PlanReview({
           label={`Plan v${pendingPlan.version}`}
           size="small"
           variant="outlined"
-          sx={{ color: 'text.primary', borderColor: 'warning.main' }}
+          color="warning"
         />
       }
     >
@@ -182,7 +184,11 @@ export function PlanReview({
           : 'No plan is active until you confirm this review decision.'}
       </Typography>
 
-      <Typography component="p" variant="body1" sx={{ fontWeight: 650, maxWidth: '65ch' }}>
+      <Typography
+        component="p"
+        variant="body1"
+        sx={{ fontFamily: 'var(--mend-font-display)', fontSize: '1.375rem', lineHeight: 1.3, maxWidth: '50ch' }}
+      >
         {pendingPlan.goal}
       </Typography>
 
@@ -194,28 +200,12 @@ export function PlanReview({
             direction="row"
             spacing={1.5}
             sx={{
-              py: 1.5,
-              borderTop: index === 0 ? 'none' : '1px solid',
-              borderColor: 'rgb(var(--mui-palette-warning-mainChannel) / 0.18)',
+              py: 2,
+              borderTop: '1px solid',
+              borderColor: 'rgb(var(--mui-palette-warning-mainChannel) / 0.25)',
             }}
           >
-            <Box
-              aria-hidden="true"
-              sx={[
-                ...sectionTintSx('review'),
-                {
-                  width: 28,
-                  height: 28,
-                  flex: '0 0 auto',
-                  borderRadius: '50%',
-                  display: 'grid',
-                  placeItems: 'center',
-                  fontSize: '0.875rem',
-                  fontWeight: 700,
-                  fontVariantNumeric: 'tabular-nums',
-                },
-              ]}
-            >
+            <Box aria-hidden="true" sx={ordinalSx('review')}>
               {index + 1}
             </Box>
             <Stack spacing={0.5} sx={{ minWidth: 0 }}>
@@ -225,7 +215,7 @@ export function PlanReview({
               <Typography component="p" variant="body2" color="text.secondary" sx={{ maxWidth: '65ch' }}>
                 {task.rationale}
               </Typography>
-              <Typography component="p" variant="body2" color="text.secondary">
+              <Typography component="p" variant="overline" color="text.secondary" sx={{ pt: 0.25 }}>
                 Priority: {task.priority}
               </Typography>
             </Stack>
@@ -243,11 +233,11 @@ export function PlanReview({
         data-tool-active={isToolFormActive ? 'true' : 'false'}
         spacing={2}
         sx={{
-          p: { xs: 2, sm: 2.5 },
-          borderRadius: 2,
+          p: { xs: 2, sm: 3 },
+          borderRadius: '8px',
           bgcolor: 'background.paper',
           border: '1px solid',
-          borderColor: 'divider',
+          borderColor: 'rgb(var(--mui-palette-warning-mainChannel) / 0.35)',
         }}
         onSubmit={(event) => {
             event.preventDefault();
@@ -297,29 +287,27 @@ export function PlanReview({
             <FormLabel htmlFor="review-decision" sx={{ mb: 0.75, fontWeight: 600, color: 'text.primary' }}>
               Decision
             </FormLabel>
-            <select
+            <Box
+              component="select"
               id="review-decision"
               ref={decisionSelectRef}
               name="decision"
               required
               value={decision}
               onChange={(event) => setDecision(event.target.value as ReviewDecision)}
-              style={{
-                ...NATIVE_FIELD_STYLE,
-                minHeight: 44,
-                padding: '0 12px',
-              }}
+              sx={{ ...NATIVE_FIELD_SX, minHeight: 48, px: 1.5 }}
             >
               <option value="approve">Approve plan</option>
               <option value="request_changes">Request changes</option>
-            </select>
+            </Box>
           </FormControl>
 
           <Stack spacing={0.75}>
             <FormLabel htmlFor="review-note" sx={{ fontWeight: 600, color: 'text.primary' }}>
               Review note (optional)
             </FormLabel>
-            <textarea
+            <Box
+              component="textarea"
               id="review-note"
               ref={noteTextareaRef}
               name="note"
@@ -327,11 +315,13 @@ export function PlanReview({
               maxLength={500}
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              style={{
-                ...NATIVE_FIELD_STYLE,
+              sx={{
+                ...NATIVE_FIELD_SX,
                 width: '100%',
-                minHeight: 88,
-                padding: '10px 12px',
+                minHeight: 96,
+                px: 1.5,
+                py: 1.25,
+                lineHeight: 1.5,
                 resize: 'vertical',
                 boxSizing: 'border-box',
               }}
@@ -340,7 +330,7 @@ export function PlanReview({
         </Box>
 
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ alignItems: { sm: 'center' } }}>
-          <Button type="submit" variant="contained" disabled={submitting} sx={{ minWidth: 200 }}>
+          <Button type="submit" variant="contained" disabled={submitting} sx={{ minWidth: 200, minHeight: 48 }}>
             Confirm decision
           </Button>
           <Typography component="p" variant="body2" color="text.secondary">

@@ -1,6 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
-import { SECTION_TINTS } from '../styles/surfaces';
 import { ClockIcon } from './icons';
 import { SectionCard } from './SectionCard';
 import type { ActivityEvent } from '../domain/types';
@@ -64,33 +63,20 @@ export function ActivityTimeline({ activity, sx }: ActivityTimelineProps) {
                 }}
               >
                 <Box
-                  sx={
-                    event.actor === 'user'
-                      ? {
-                          width: 12,
-                          height: 12,
-                          borderRadius: '50%',
-                          bgcolor: 'primary.main',
-                          boxShadow: '0 0 0 3px var(--mui-palette-background-paper)',
-                        }
-                      : [
-                          {
-                            width: 12,
-                            height: 12,
-                            borderRadius: '50%',
-                            bgcolor: SECTION_TINTS.activity.light.fg,
-                            boxShadow: '0 0 0 3px var(--mui-palette-background-paper)',
-                          },
-                          (theme) =>
-                            theme.applyStyles('dark', {
-                              bgcolor: SECTION_TINTS.activity.dark.fg,
-                            }),
-                        ]
-                  }
+                  data-actor={event.actor}
+                  sx={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: '50%',
+                    border: '2px solid',
+                    borderColor: event.actor === 'user' ? 'primary.main' : 'text.secondary',
+                    bgcolor: event.actor === 'user' ? 'primary.main' : 'background.paper',
+                    boxShadow: '0 0 0 3px var(--mui-palette-background-paper)',
+                  }}
                 />
               </Box>
               <Stack spacing={0.25} sx={{ minWidth: 0, flex: 1 }}>
-                <Typography component="p" variant="body1" sx={{ fontWeight: 600 }}>
+                <Typography component="p" variant="body1" sx={{ fontWeight: 600, lineHeight: 1.45 }}>
                   {event.summary}
                 </Typography>
                 <Typography component="p" variant="body2" color="text.secondary">
