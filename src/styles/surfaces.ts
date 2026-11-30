@@ -12,7 +12,7 @@ export const sectionSurfaceSx: SxProps<Theme> = {
 /**
  * Section identity keys. Sections are told apart by their serif heading;
  * only three keys carry a colour, and each colour means something:
- * actions (spruce, work you can do), review (ochre, your decision is needed)
+ * actions (teal, work you can do), review (ochre, your decision is needed)
  * and safety (brick, the safety boundary).
  */
 export type SectionTintKey = 'case' | 'review' | 'actions' | 'records' | 'drafts' | 'activity' | 'safety';

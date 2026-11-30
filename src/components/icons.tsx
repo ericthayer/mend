@@ -104,7 +104,7 @@ export function MoonIcon(props: IconProps) {
 }
 
 /**
- * Mend mark: a seam held by three stitches on a spruce tile. The tile uses
+ * Mend mark: a seam held by three stitches on a teal tile. The tile uses
  * `currentColor` and the thread the sheet colour, so it follows the scheme.
  */
 export function MendMark(props: IconProps) {

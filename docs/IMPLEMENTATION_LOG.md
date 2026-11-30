@@ -1194,3 +1194,4 @@
   * `npm run test:run` — passed: 13 files, 89 tests.
   * `npm run test:e2e` — passed: 6 Playwright tests (including axe serious/critical checks and the UX-12 layout check).
   * `npm run build` — passed; JS 568 kB (171 kB gzip), existing chunk-size advisory unchanged. Latin font files add ~166 kB woff2, loaded with `font-display: swap`.
+* **Palette revision (operator request, 2026-11-30):** swapped the paper/spruce palette for a cooler clinical aquamarine palette. Light: aqua-tinted paper `#edf5f4`, deep teal `#0b6b65` for text-weight accents, light aquamarine `#86e0d0` fill with `#06322f` label for primary buttons. Dark: `#0e1a1b` paper with `#7fdccc` aquamarine. Type, shape, motion and layout unchanged. Validation: lint, typecheck, `test:run` (91 tests incl. AA contrast for every text token and the button label on the aquamarine fill), `test:e2e` (6 tests), build — all passed.

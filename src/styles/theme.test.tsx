@@ -87,10 +87,10 @@ describe('Mend color schemes', () => {
 
   it('defines a readable custom palette for both system color modes', () => {
     expect(mendTheme).toHaveProperty('colorSchemeSelector', 'class');
-    expect(mendTheme).toHaveProperty('colorSchemes.light.palette.background.default', '#f4f1ea');
-    expect(mendTheme).toHaveProperty('colorSchemes.light.palette.primary.main', '#2c5a52');
-    expect(mendTheme).toHaveProperty('colorSchemes.dark.palette.background.default', '#131816');
-    expect(mendTheme).toHaveProperty('colorSchemes.dark.palette.text.primary', '#ebe7df');
+    expect(mendTheme).toHaveProperty('colorSchemes.light.palette.background.default', '#edf5f4');
+    expect(mendTheme).toHaveProperty('colorSchemes.light.palette.primary.main', '#0b6b65');
+    expect(mendTheme).toHaveProperty('colorSchemes.dark.palette.background.default', '#0e1a1b');
+    expect(mendTheme).toHaveProperty('colorSchemes.dark.palette.text.primary', '#e5f1ef');
   });
 
   it('uses readable scheme-aware styling for every outlined alert severity', () => {

@@ -12,7 +12,7 @@ type ColorSet = typeof LIGHT_COLORS | typeof DARK_COLORS;
 
 function paletteFrom(c: ColorSet, onAccent: string) {
   return {
-    primary: { main: c.spruce, light: c.spruceLight, dark: c.spruceDark, contrastText: onAccent },
+    primary: { main: c.accent, light: c.accentLight, dark: c.accentDark, contrastText: c.onAccentFill },
     secondary: { main: c.slate, contrastText: onAccent },
     warning: { main: c.ochre, light: c.ochreLight, dark: c.ochreDark, contrastText: onAccent },
     error: { main: c.brick, contrastText: onAccent },
@@ -148,6 +148,21 @@ export const mendTheme = createTheme({
           },
         },
       },
+      variants: [
+        // Primary actions use the light aquamarine fill with deep ink text;
+        // the deep teal stays reserved for text-weight accents and focus.
+        {
+          props: { variant: 'contained' as const, color: 'primary' as const },
+          style: {
+            backgroundColor: 'var(--mend-accent-fill)',
+            color: 'var(--mend-on-accent-fill)',
+            '&:hover': {
+              backgroundColor:
+                'color-mix(in srgb, var(--mend-accent-fill) 86%, var(--mui-palette-primary-main))',
+            },
+          },
+        },
+      ],
     },
     MuiIconButton: {
       defaultProps: { disableRipple: true },
@@ -264,6 +279,12 @@ export const mendTheme = createTheme({
       styleOverrides: {
         ':root': {
           colorScheme: 'light dark',
+          '--mend-accent-fill': LIGHT_COLORS.accentFill,
+          '--mend-on-accent-fill': LIGHT_COLORS.onAccentFill,
+        },
+        ':root.dark': {
+          '--mend-accent-fill': DARK_COLORS.accentFill,
+          '--mend-on-accent-fill': DARK_COLORS.onAccentFill,
         },
         '*': {
           boxSizing: 'border-box',

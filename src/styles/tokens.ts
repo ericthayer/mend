@@ -1,7 +1,8 @@
 /**
- * Mend design tokens — "field notebook" direction.
+ * Mend design tokens — "field notebook" direction, clinical aquamarine palette.
  *
- * Calm, paper-and-ink surfaces with one working accent (spruce). Ochre is
+ * Cool, clean surfaces with one working accent: deep teal for text-weight
+ * uses and light aquamarine for primary button fills. Ochre is
  * reserved for the human review boundary and brick for destructive or safety
  * content; no other hues are used for decoration. Every text/background pair
  * below meets WCAG 2.2 AA (4.5:1) on both `paper` and `sheet`.
@@ -25,39 +26,45 @@ export const MOTION = {
 } as const;
 
 export const LIGHT_COLORS = {
-  paper: '#f4f1ea',
-  sheet: '#fbfaf7',
-  ink: '#1b2220',
-  inkSoft: '#525c58',
-  rule: 'rgba(27, 34, 32, 0.12)',
-  ruleStrong: 'rgba(27, 34, 32, 0.28)',
-  spruce: '#2c5a52',
-  spruceDark: '#1f433d',
-  spruceLight: '#4b7a71',
+  paper: '#edf5f4',
+  sheet: '#fbfdfd',
+  ink: '#11292a',
+  inkSoft: '#495f60',
+  rule: 'rgba(17, 41, 42, 0.12)',
+  ruleStrong: 'rgba(17, 41, 42, 0.28)',
+  /** Deep teal: links, focus, icons, ordinals and other accent text. */
+  accent: '#0b6b65',
+  accentDark: '#08514c',
+  accentLight: '#2f8a83',
+  /** Light aquamarine: primary button fills. Carries `onAccentFill` text. */
+  accentFill: '#86e0d0',
+  onAccentFill: '#06322f',
   ochre: '#875809',
   ochreLight: '#b9832a',
   ochreDark: '#64420a',
   brick: '#a33a2a',
-  moss: '#3d6b3f',
-  slate: '#3f5f74',
+  moss: '#2c6b4c',
+  slate: '#3b5e77',
 } as const;
 
 export const DARK_COLORS = {
-  paper: '#131816',
-  sheet: '#1a201e',
-  ink: '#ebe7df',
-  inkSoft: '#aab2ad',
-  rule: 'rgba(235, 231, 223, 0.12)',
-  ruleStrong: 'rgba(235, 231, 223, 0.3)',
-  spruce: '#8fc2b6',
-  spruceDark: '#6aa497',
-  spruceLight: '#b3d8cf',
+  paper: '#0e1a1b',
+  sheet: '#142224',
+  ink: '#e5f1ef',
+  inkSoft: '#a3b9b7',
+  rule: 'rgba(229, 241, 239, 0.12)',
+  ruleStrong: 'rgba(229, 241, 239, 0.3)',
+  accent: '#7fdccc',
+  accentDark: '#5cc3b2',
+  accentLight: '#a6ebdf',
+  accentFill: '#7fdccc',
+  onAccentFill: '#06322f',
   ochre: '#e2b264',
   ochreLight: '#efc983',
   ochreDark: '#b98a3c',
   brick: '#ee9483',
-  moss: '#9bc99a',
-  slate: '#9cbfd6',
+  moss: '#9bd3ae',
+  slate: '#9cc3dc',
 } as const;
 
 /**

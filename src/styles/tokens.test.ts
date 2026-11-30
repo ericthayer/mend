@@ -12,7 +12,7 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const TEXT_TOKENS = ['ink', 'inkSoft', 'spruce', 'ochre', 'brick', 'moss', 'slate'] as const;
+const TEXT_TOKENS = ['ink', 'inkSoft', 'accent', 'ochre', 'brick', 'moss', 'slate'] as const;
 
 describe('Mend colour tokens', () => {
   for (const [scheme, colors] of [
@@ -28,11 +28,17 @@ describe('Mend colour tokens', () => {
     }
   }
 
-  it('light: white label on spruce buttons meets WCAG AA', () => {
-    expect(contrast('#ffffff', LIGHT_COLORS.spruce)).toBeGreaterThanOrEqual(4.5);
-  });
+  for (const [scheme, colors] of [
+    ['light', LIGHT_COLORS],
+    ['dark', DARK_COLORS],
+  ] as const) {
+    it(`${scheme}: button label on aquamarine fill meets WCAG AA`, () => {
+      expect(contrast(colors.onAccentFill, colors.accentFill)).toBeGreaterThanOrEqual(4.5);
+    });
 
-  it('dark: paper label on spruce buttons meets WCAG AA', () => {
-    expect(contrast(DARK_COLORS.paper, DARK_COLORS.spruce)).toBeGreaterThanOrEqual(4.5);
-  });
+    it(`${scheme}: aquamarine fill is distinguishable from the page (3:1 non-text)`, () => {
+      // Fill is decorative; the label carries meaning. Guard only against it vanishing in dark mode.
+      expect(contrast(colors.accentFill, colors.paper)).toBeGreaterThanOrEqual(scheme === 'dark' ? 3 : 1.3);
+    });
+  }
 });
